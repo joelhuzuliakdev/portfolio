@@ -1,154 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { proyectos, skills } from '../data/proyectos';
 
-const proyectos = [
-	{
-		titulo: "Dermalosophy Alviteclat – Web profesional para centro de estética",
-		descripcion: "Sitio web desarrollado para marca de estética con presentación de servicios, información de tratamientos y diseño enfocado en la experiencia del usuario. Optimizado para transmitir confianza y facilitar el contacto con clientes potenciales.",
-		imagen: "/proyectos/dermalosophy.webp",
-		tags: ["Astro", "TailwindCSS", "JavaScript", "Web Corporativa", "Responsive Design", "UI/UX"],
-		filtro: "astro",
-		enlace: "https://www.dermalosophyalviteclat.com/",
-		repo: "https://github.com/joelhuzuliakdev/eclatEspa-a"
-	},
-	{
-		"titulo": "Website corporativo para empresa de seguridad y alarmas",
-		"descripcion": "Diseño y desarrollo de un sitio web moderno para una empresa de seguridad electrónica, enfocado en mejorar la presencia digital, comunicar servicios de protección residencial y comercial de forma clara y generar nuevas oportunidades de contacto y consultas de clientes.",
-		"imagen": "/proyectos/gmsalarmas.webp",
-		"tags": [
-			"Astro",
-			"TailwindCSS",
-			"Corporate Website",
-			"Business Website",
-			"Responsive Design",
-			"SEO Friendly"
-		],
-		"filtro": "astro",
-		"enlace": "https://www.gmsalarmas.com/",
-		"repo": "https://github.com/joelhuzuliakdev/GMSSeguro"
-	},
-	{
-		titulo: "Web profesional para estudio de arquitectura",
-		descripcion: "Landing page moderna optimizada para captar clientes. Incluye proyectos, servicios y formulario de contacto. Diseñada con Astro y Tailwind.",
-		imagen: "/proyectos/arquitectura.webp",
-		tags: [
-			"Astro",
-			"Tailwind",
-			"Responsive",
-			"Landing Page",
-			"SEO optimizado",
-			"Alta performance",
-			"WhatsApp integrado"
-		],
-		filtro: "astro",
-		enlace: "https://demo-arquitectura-bay.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/demoArquitectura"
-	},
-	{
-		titulo: "Sistema de turnos para barbería",
-		descripcion: "Web profesional con sistema de reservas online y confirmación por WhatsApp.",
-		imagen: "/proyectos/barberia.webp",
-		tags: [
-			"Astro",
-			"Tailwind",
-			"Responsive",
-			"Sistema de turnos",
-			"WhatsApp integrado",
-			"SEO optimizado"
-		],
-		filtro: "astro",
-		enlace: "https://demo-barberia-eight.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/demoBarberia"
-	},
-	{
-		titulo: "Landing Page para Clínica Odontológica",
-		descripcion: "Diseño y desarrollo de una landing page profesional para consultorio odontológico. Enfocada en conversión y captación de pacientes mediante integración directa con WhatsApp, estructura optimizada para SEO y diseño responsive. Se trabajó una interfaz moderna, clara y orientada a generar más consultas.",
-		imagen: "/proyectos/odontologia.webp",
-		tags: [
-			"Astro",
-			"TailwindCSS",
-			"JavaScript",
-			"Responsive Design",
-			"SEO Básico",
-			"UI/UX"
-		],
-		filtro: "astro",
-		enlace: "https://demo-odontologia.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/demoOdontologia"
-	},
-	{
-		titulo: "Web empresarial para empresa de seguridad",
-		descripcion: "Diseño y desarrollo de sitio web moderno para empresa de seguridad, enfocado en mejorar la presencia digital, mostrar servicios de vigilancia y protección de manera clara, y generar nuevas oportunidades de contacto comercial.",
-		imagen: "/proyectos/instalaciones.webp",
-		tags: [
-			"Astro",
-			"TailwindCSS",
-			"Corporate Website",
-			"Business Website",
-			"Responsive Design",
-			"SEO Friendly"
-		],
-		filtro: "astro",
-		enlace: "https://demo-seguridad.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/demoSeguridad"
-	},
-	{
-		titulo: "Sitio web profesional para psicólogos",
-		descripcion: "Diseño y desarrollo de un sitio web moderno para profesionales de la psicología. La página está pensada para transmitir confianza y cercanía, presentar servicios de terapia, especialidades y facilitar el contacto con pacientes mediante una experiencia clara, accesible y totalmente responsive.",
-		imagen: "/proyectos/psicologo.webp",
-		tags: [
-			"Astro",
-			"TailwindCSS",
-			"Corporate Website",
-			"Business Website",
-			"Responsive Design",
-			"SEO Friendly"
-		],
-		filtro: "astro",
-		enlace: "https://demo-psicologo.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/DemoPsicologo"
-	},
-	{
-		titulo: "Sitio web para empresa agrícola",
-		descripcion: "Diseño y desarrollo de un sitio web moderno para una empresa del sector agropecuario. La página está enfocada en presentar la empresa, mostrar cultivos, servicios y tecnología aplicada al campo, mejorando la presencia digital y facilitando el contacto con productores y clientes.",
-		imagen: "/proyectos/agricola.webp",
-		tags: [
-			"Astro",
-			"TailwindCSS",
-			"Agriculture Website",
-			"Business Website",
-			"Responsive Design",
-			"SEO Friendly"
-		],
-		filtro: "astro",
-		enlace: "https://agricola-demo.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/agricolaDemo"
-	},
-	{
-		titulo: "Catálogo online para tienda de celulares",
-		descripcion: "Diseño y desarrollo de un sitio web moderno para una tienda de celulares y accesorios. La página funciona como catálogo digital para mostrar productos, destacar marcas y facilitar consultas rápidas mediante botones de contacto directo a WhatsApp, ofreciendo una experiencia clara, rápida y totalmente responsive.",
-		imagen: "/proyectos/celulares.webp",
-		tags: [
-			"Astro",
-			"TailwindCSS",
-			"Product Catalog",
-			"Tech Store",
-			"Responsive Design",
-			"SEO Friendly"
-		],
-		filtro: "astro",
-		enlace: "https://demo-celulares.vercel.app/",
-		repo: "https://github.com/joelhuzuliakdev/demoCelulares"
-	}
-];
-
-const skills = [
-	{ nombre: "React / Next.js", nivel: 90, icono: "⚛️" },
-	{ nombre: "TypeScript", nivel: 85, icono: "📘" },
-	{ nombre: "CSS / Tailwind", nivel: 95, icono: "🎨" },
-	{ nombre: "Astro", nivel: 80, icono: "🚀" },
-	{ nombre: "Node.js", nivel: 75, icono: "🌿" },
-];
+// Los botones de filtro se generan solos a partir de los "filtro" que
+// pusiste en cada proyecto — no hace falta tocar este archivo cuando
+// agregás una categoría nueva.
+const filtros = [...new Set(proyectos.map((p) => p.filtro))];
 ---
 
 <Layout title="Portfolio | Dev Frontend">
@@ -167,7 +25,7 @@ const skills = [
 			</nav>
 			<div class="nav-right">
 				<a href="#contacto" class="btn-contact">Hablemos</a>
-				<button class="hamburger" id="ham" aria-label="Menú">
+				<button class="hamburger" id="ham" aria-label="Menú" aria-expanded="false" aria-controls="mobileNav">
 					<span></span><span></span><span></span>
 				</button>
 			</div>
@@ -215,7 +73,7 @@ const skills = [
 					</a>
 				</div>
 				<div class="hero-stats">
-					<div class="stat"><div class="stat-n">+15</div><div class="stat-l">proyectos</div></div>
+					<div class="stat"><div class="stat-n">+{proyectos.length}</div><div class="stat-l">proyectos</div></div>
 					<div class="stat"><div class="stat-n">2</div><div class="stat-l">años_exp</div></div>
 					<div class="stat"><div class="stat-n">100%</div><div class="stat-l">satisfacción</div></div>
 				</div>
@@ -286,11 +144,10 @@ const skills = [
 					<p class="sec-desc">Soluciones reales a problemas reales.</p>
 				</div>
 				<div class="filters reveal">
-					<!--<button class="filter-btn active" data-f="all">todos</button>
-					<button class="filter-btn" data-f="react">react</button>
-					<button class="filter-btn" data-f="astro">astro</button>
-					<button class="filter-btn" data-f="fullstack">fullstack</button> 
-					<button class="filter-btn" data-f="mobile">mobile</button> -->
+					<button class="filter-btn active" data-f="all">todos</button>
+					{filtros.map((f) => (
+						<button class="filter-btn" data-f={f}>{f}</button>
+					))}
 				</div>
 				<div class="proj-grid">
 					{proyectos.map((p, i) => (
@@ -306,12 +163,12 @@ const skills = [
 								<div class="proj-title">{p.titulo}</div>
 								<p class="proj-desc">{p.descripcion}</p>
 								<div class="proj-links">
-									<a href={p.enlace} class="plink plink-live" target="_blank">
-										<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+									<a href={p.enlace} class="plink plink-live" target="_blank" rel="noopener noreferrer">
+										<Icon name="external" />
 										live
 									</a>
-									<a href={p.repo} class="plink plink-repo">
-										<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+									<a href={p.repo} class="plink plink-repo" target="_blank" rel="noopener noreferrer">
+										<Icon name="github" width="13" height="13" />
 										repo
 									</a>
 								</div>
@@ -335,25 +192,19 @@ const skills = [
 							<p>Estoy disponible para proyectos freelance, colaboraciones y oportunidades laborales. Respondés en menos de 24hs.</p>
 							<div class="contact-items">
 								<a href="mailto:joelhuzuliakdev@outlook.com" class="contact-item">
-									<div class="ci-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+									<div class="ci-icon"><Icon name="email" width="16" height="16" /></div>
 									<div><div class="ci-lbl">email</div><div class="ci-val">joelhuzuliakdev@outlook.com</div></div>
 								</a>
-								<a href="https://www.linkedin.com/in/joel-huzuliak-837540288/" target="_blank" class="contact-item">
-									<div class="ci-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+								<a href="https://www.linkedin.com/in/joel-huzuliak-837540288/" target="_blank" rel="noopener noreferrer" class="contact-item">
+									<div class="ci-icon"><Icon name="linkedin" width="16" height="16" /></div>
 									<div><div class="ci-lbl">linkedin</div><div class="ci-val">linkedin.com/in/joel-huzuliak-837540288</div></div>
 								</a>
-								<a href="https://github.com/joelhuzuliakdev" target="_blank" class="contact-item">
-									<div class="ci-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+								<a href="https://github.com/joelhuzuliakdev" target="_blank" rel="noopener noreferrer" class="contact-item">
+									<div class="ci-icon"><Icon name="github" width="16" height="16" /></div>
 									<div><div class="ci-lbl">github</div><div class="ci-val">github.com/joelhuzuliakdev</div></div>
 								</a>
-								<a href="https://www.instagram.com/joelwebdev?igsh=MW5oeTV2d284cGJkaw%3D%3D&utm_source=qr" target="_blank" class="contact-item">
-									<div class="ci-icon">
-										<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-											<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-											<circle cx="12" cy="12" r="4"/>
-											<circle cx="17" cy="7" r="1"/>
-										</svg>
-									</div>
+								<a href="https://www.instagram.com/joelwebdev?igsh=MW5oeTV2d284cGJkaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="contact-item">
+									<div class="ci-icon"><Icon name="instagram" width="16" height="16" /></div>
 									<div>
 										<div class="ci-lbl">instagram</div>
 										<div class="ci-val">instagram.com/joelwebdev</div>
@@ -406,23 +257,17 @@ const skills = [
 				<div class="footer-copy">© <span id="yr"></span> — Joel Huzuliak ✦</div>
 			</div>
 			<div class="socials">
-				<a href="https://github.com/joelhuzuliakdev" target="_blank" class="social" aria-label="GitHub">
-					<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+				<a href="https://github.com/joelhuzuliakdev" target="_blank" rel="noopener noreferrer" class="social" aria-label="GitHub">
+					<Icon name="github" width="16" height="16" />
 				</a>
-				<a href="https://www.linkedin.com/in/joel-huzuliak/" target="_blank" class="social" aria-label="LinkedIn">
-					<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+				<a href="https://www.linkedin.com/in/joel-huzuliak/" target="_blank" rel="noopener noreferrer" class="social" aria-label="LinkedIn">
+					<Icon name="linkedin" width="16" height="16" />
 				</a>
 				<a href="https://wa.me/5493572548014" class="social" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
-					<svg fill="currentColor" viewBox="0 0 24 24">
-						<path d="M20.52 3.48A11.8 11.8 0 0 0 12.05 0C5.54 0 .24 5.3.24 11.81c0 2.08.54 4.12 1.57 5.93L0 24l6.46-1.69a11.8 11.8 0 0 0 5.59 1.43h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.35-8.45zM12.06 21.5c-1.78 0-3.52-.48-5.05-1.38l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.44 9.44 0 0 1-1.46-5c0-5.22 4.24-9.47 9.47-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.23-4.25 9.47-9.48 9.47zm5.2-7.1c-.28-.14-1.64-.81-1.9-.9-.25-.1-.43-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.21-.6.07-.28-.14-1.17-.43-2.22-1.37-.82-.73-1.37-1.64-1.53-1.92-.16-.28-.02-.43.12-.57.13-.13.28-.32.43-.48.14-.16.18-.28.28-.46.1-.18.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.06-.22-.53-.45-.46-.62-.47l-.53-.01c-.18 0-.47.07-.71.35-.25.28-.95.93-.95 2.27s.97 2.63 1.1 2.81c.14.18 1.9 2.9 4.6 4.07.64.28 1.14.45 1.53.58.64.2 1.23.17 1.7.1.52-.08 1.64-.67 1.87-1.32.23-.66.23-1.22.16-1.33-.07-.11-.25-.18-.53-.32z"/>
-					</svg>
+					<Icon name="whatsapp" width="16" height="16" />
 				</a>
-				<a href="https://www.instagram.com/joelwebdev?igsh=MW5oeTV2d284cGJkaw%3D%3D&utm_source=qr" target="_blank" class="social" aria-label="Instagram">
-					<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-						<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-						<circle cx="12" cy="12" r="4"/>
-						<circle cx="17" cy="7" r="1"/>
-					</svg>
+				<a href="https://www.instagram.com/joelwebdev?igsh=MW5oeTV2d284cGJkaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social" aria-label="Instagram">
+					<Icon name="instagram" width="16" height="16" />
 				</a>
 			</div>
 		</div>
@@ -938,6 +783,7 @@ const skills = [
 			font-size: 0.78rem;
 			cursor: pointer; 
 			transition: all var(--t);
+			text-transform: capitalize;
 		}
 		.filter-btn:hover { 
 			border-color: var(--border2); 
@@ -1327,9 +1173,15 @@ const skills = [
 		// Hamburger
 		const ham = document.getElementById('ham');
 		const mNav = document.getElementById('mobileNav');
-		ham.addEventListener('click', () => { ham.classList.toggle('open'); mNav.classList.toggle('open'); });
-			mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-			ham.classList.remove('open'); mNav.classList.remove('open');
+		ham.addEventListener('click', () => {
+			const isOpen = ham.classList.toggle('open');
+			mNav.classList.toggle('open');
+			ham.setAttribute('aria-expanded', String(isOpen));
+		});
+		mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+			ham.classList.remove('open');
+			mNav.classList.remove('open');
+			ham.setAttribute('aria-expanded', 'false');
 		}));
 
 		// Reveal on scroll
