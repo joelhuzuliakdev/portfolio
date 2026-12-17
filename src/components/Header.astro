@@ -1,13 +1,14 @@
 ---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+
 const links = [
-	{ href: '#inicio', label: 'inicio' },
-	{ href: '#sobre-mi', label: 'sobre_mi' },
-	{ href: '#proyectos', label: 'proyectos' },
-	{ href: '#contacto', label: 'contacto' },
+	{ href: '#servicios', label: 'Servicios' },
+	{ href: '#proyectos', label: 'Proyectos' },
+	{ href: '#sobre-mi', label: 'Sobre mí' },
+	{ href: '#contacto', label: 'Contacto' },
 ];
 ---
-
-<div id="prog" aria-hidden="true"></div>
 
 <header class="site-header">
 	<div class="nav-inner">
@@ -16,7 +17,10 @@ const links = [
 			{links.map((l) => <a href={l.href}>{l.label}</a>)}
 		</nav>
 		<div class="nav-right">
-			<a href="#contacto" class="btn-contact">Hablemos</a>
+			<a href={waLink()} class="btn-contact" target="_blank" rel="noopener">
+				<Icon name="whatsapp" width="15" height="15" />
+				Hablemos
+			</a>
 			<button class="hamburger" id="ham" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
 				<span></span><span></span><span></span>
 			</button>
@@ -29,16 +33,6 @@ const links = [
 </nav>
 
 <script>
-	const prog = document.getElementById('prog')!;
-	window.addEventListener(
-		'scroll',
-		() => {
-			const max = document.documentElement.scrollHeight - window.innerHeight;
-			prog.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-		},
-		{ passive: true }
-	);
-
 	const ham = document.getElementById('ham')!;
 	const mNav = document.getElementById('mobileNav')!;
 	const setOpen = (open: boolean) => {

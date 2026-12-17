@@ -1,63 +1,49 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import foto from '../assets/foto-perfil.webp';
 import { site } from '../data/site';
 import { stack } from '../data/proyectos';
 ---
 
 <section id="sobre-mi" class="about" aria-labelledby="about-title">
-	<div class="wrap">
-		<div class="reveal">
-			<p class="sec-eyebrow">sobre_mi</p>
-			<h2 id="about-title" class="sec-title">Quién soy</h2>
-			<p class="sec-desc">Desarrollador frontend enfocado en sitios que cargan rápido, se encuentran en Google y convierten visitas en consultas.</p>
+	<div class="wrap about-grid">
+		<div class="about-img reveal">
+			<Image
+				src={foto}
+				alt={`${site.nombre}, desarrollador frontend`}
+				widths={[320, 480, 640]}
+				sizes="(max-width: 900px) 320px, 400px"
+				loading="lazy"
+			/>
+			<p class="about-status">
+				<span class="status-dot" aria-hidden="true"></span>
+				Disponible para nuevos proyectos
+			</p>
 		</div>
-		<div class="about-grid">
-			<div class="about-img-wrap reveal">
-				<div class="img-frame">
-					<Image
-						src={foto}
-						alt={`${site.nombre}, desarrollador frontend`}
-						widths={[320, 480, 640]}
-						sizes="(max-width: 1024px) 360px, 420px"
-						loading="lazy"
-					/>
-					<div class="corner c-tl" aria-hidden="true"></div>
-					<div class="corner c-br" aria-hidden="true"></div>
-				</div>
-				<div class="img-badge">
-					<div class="badge-icon" aria-hidden="true">⚡</div>
-					<div>
-						<p class="badge-t">Disponible ahora</p>
-						<p class="badge-s">open_to_work: true</p>
-					</div>
-				</div>
-			</div>
-			<div class="about-text reveal">
-				<p>
-					Hola, soy <strong>{site.nombre}</strong>, desarrollador frontend con más de 2 años de experiencia
-					creando sitios y aplicaciones web para empresas y profesionales.
-				</p>
-				<p>
-					Trabajo con el ecosistema de <strong>JavaScript moderno</strong> (Astro, React, TypeScript y Node.js) y pongo
-					el foco en tres cosas: performance, accesibilidad y SEO técnico. Todos mis sitios están pensados para
-					que el cliente reciba consultas, no solo para verse bien.
-				</p>
 
-				<div class="exp-card">
-					<p class="exp-eyebrow">experiencia</p>
-					<h3 class="exp-title">Frontend Developer · empresa de España <span>(remoto)</span></h3>
-					<p>
-						Único desarrollador frontend del equipo: responsable de las interfaces web de punta a punta, desde la
-						implementación del diseño hasta la optimización de performance y la puesta en producción.
-					</p>
-				</div>
+		<div class="about-text reveal">
+			<p class="sec-eyebrow">Sobre mí</p>
+			<h2 id="about-title" class="sec-title">Hola, soy Joel</h2>
+			<p>
+				Soy desarrollador frontend en {site.ubicacion.ciudad} y hace más de 2 años que hago sitios web para
+				empresas y profesionales. Me ocupo de todo: el diseño, el desarrollo, que cargue rápido y que aparezca en Google.
+			</p>
+			<p>
+				Trabajé de forma remota para una empresa de España como <strong>único desarrollador frontend</strong>,
+				responsable de las interfaces de punta a punta: desde el diseño hasta la puesta en producción.
+				Esa experiencia es la que hoy aplico en cada proyecto.
+			</p>
 
-				<h3 class="stack-title">Stack</h3>
-				<ul class="pills" aria-label="Tecnologías que uso">
-					{stack.map((t) => <li class="pill">{t}</li>)}
-				</ul>
-			</div>
+			<h3 class="stack-title">Con qué trabajo</h3>
+			<ul class="pills" aria-label="Tecnologías que uso">
+				{stack.map((t) => <li class="pill">{t}</li>)}
+			</ul>
+
+			<a href={site.cv} download class="link-cv">
+				<Icon name="download" width="16" height="16" />
+				Descargar CV (PDF)
+			</a>
 		</div>
 	</div>
 </section>

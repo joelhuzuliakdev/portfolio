@@ -34,6 +34,38 @@ const ICONS = {
 	external: {
 		fill: "none",
 		path: `<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>`
+	},
+		arrow: {
+		fill: "none",
+		path: `<path d="M5 12h14M12 5l7 7-7 7"/>`
+	},
+	download: {
+		fill: "none",
+		path: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>`
+	},
+	check: {
+		fill: "none",
+		path: `<polyline points="20 6 9 17 4 12"/>`
+	},
+	layout: {
+		fill: "none",
+		path: `<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>`
+	},
+	calendar: {
+		fill: "none",
+		path: `<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/>`
+	},
+	bag: {
+		fill: "none",
+		path: `<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>`
+	},
+	search: {
+		fill: "none",
+		path: `<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>`
+	},
+	quote: {
+		fill: "currentColor",
+		path: `<path d="M9.5 6C6.5 7.2 4.5 9.9 4.5 13.4V18h6v-6H7.3c.2-1.9 1.3-3.3 3.2-4.2zm10 0c-3 1.2-5 3.9-5 7.4V18h6v-6h-3.2c.2-1.9 1.3-3.3 3.2-4.2z"/>`
 	}
 } as const;
 
@@ -47,6 +79,9 @@ const icon = ICONS[name];
 	fill={icon.fill}
 	stroke={icon.fill === "none" ? "currentColor" : undefined}
 	stroke-width={icon.fill === "none" ? "2" : undefined}
+	stroke-linecap="round"
+	stroke-linejoin="round"
 	viewBox="0 0 24 24"
+	aria-hidden="true"
 	set:html={icon.path}
 />

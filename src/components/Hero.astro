@@ -1,44 +1,43 @@
 ---
-import { site } from '../data/site';
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
 import { proyectos } from '../data/proyectos';
 
-const clientes = proyectos.filter((p) => p.tipo === 'cliente').length;
+const clientes = proyectos.filter((p) => p.tipo === 'cliente');
 ---
 
 <section id="inicio" class="hero" aria-labelledby="hero-title">
-	<div class="orb orb-1" aria-hidden="true"></div>
-	<div class="orb orb-2" aria-hidden="true"></div>
+	<div class="hero-glow" aria-hidden="true"></div>
 	<div class="hero-inner">
-		<p class="hero-chip">
-			<span class="chip-dot" aria-hidden="true"></span>
-			disponible_para_proyectos
+		<p class="hero-kicker">
+			<span class="status-dot" aria-hidden="true"></span>
+			{site.nombre} · {site.rol} en {site.ubicacion.ciudad}
 		</p>
 		<h1 id="hero-title" class="hero-title">
-			<span class="hero-name">{site.nombre}</span>
-			Frontend
-			<span class="stroke-line">Developer</span>
+			Sitios web que <em>consiguen clientes</em> para tu negocio
 		</h1>
 		<p class="hero-sub">
-			Diseño y desarrollo sitios web rápidos, accesibles y pensados para conseguir clientes.
-			Trabajo con Astro, React y TypeScript desde {site.ubicacion.ciudad}, {site.ubicacion.paisNombre}.
+			Diseño y desarrollo páginas rápidas, fáciles de encontrar en Google y pensadas para que
+			tus visitas te escriban. Sin plantillas: cada sitio se hace a medida.
 		</p>
 		<div class="hero-btns">
-			<a href="#proyectos" class="btn-p">
-				Ver proyectos
-				<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+			<a href={waLink()} class="btn-p btn-wa" target="_blank" rel="noopener">
+				<Icon name="whatsapp" width="18" height="18" />
+				Pedí tu presupuesto
 			</a>
-			<a href="#contacto" class="btn-g">Contactar</a>
-			<a href={site.cv} download class="btn-g">
-				Descargar CV
-				<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-				</svg>
+			<a href="#proyectos" class="btn-g">
+				Ver trabajos
+				<Icon name="arrow" width="16" height="16" />
 			</a>
 		</div>
-		<dl class="hero-stats">
-			<div class="stat"><dt class="stat-l">clientes_en_producción</dt><dd class="stat-n">{clientes}</dd></div>
-			<div class="stat"><dt class="stat-l">proyectos</dt><dd class="stat-n">{proyectos.length}</dd></div>
-			<div class="stat"><dt class="stat-l">años_exp</dt><dd class="stat-n">+2</dd></div>
-		</dl>
+
+		<div class="trust">
+			<p class="trust-label">Ya confían en mí</p>
+			<ul class="trust-list">
+				{clientes.map((c) => (
+					<li><a href={c.enlace} target="_blank" rel="noopener">{c.titulo}</a></li>
+				))}
+			</ul>
+		</div>
 	</div>
 </section>

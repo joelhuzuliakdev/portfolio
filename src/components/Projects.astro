@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-import { proyectos, tiposLabel } from '../data/proyectos';
+import { proyectos } from '../data/proyectos';
 
 const imagenes = import.meta.glob<{ default: ImageMetadata }>('../assets/proyectos/*.{webp,png,jpg,jpeg,avif}', { eager: true });
 const getImg = (file: string) => {
@@ -11,89 +11,90 @@ const getImg = (file: string) => {
 	return img.default;
 };
 
-// Clientes reales primero, después demos.
-const lista = [...proyectos].sort((a, b) => (a.tipo === b.tipo ? 0 : a.tipo === 'cliente' ? -1 : 1));
-const tipos = [...new Set(lista.map((p) => p.tipo))];
+const clientes = proyectos.filter((p) => p.tipo === 'cliente');
+const demos = proyectos.filter((p) => p.tipo !== 'cliente');
+const dominio = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 
 <section id="proyectos" class="projects" aria-labelledby="proj-title">
 	<div class="wrap">
-		<div class="proj-header reveal">
-			<div>
-				<p class="sec-eyebrow">proyectos</p>
-				<h2 id="proj-title" class="sec-title">Mis trabajos</h2>
-			</div>
-			<p class="sec-desc">Sitios en producción para clientes reales y demos por rubro listos para adaptar.</p>
+		<div class="sec-head reveal">
+			<p class="sec-eyebrow">Trabajos</p>
+			<h2 id="proj-title" class="sec-title">Sitios en producción para clientes reales</h2>
+			<p class="sec-desc">Negocios que hoy reciben consultas desde la web que hicimos juntos.</p>
 		</div>
 
-		<div class="filters reveal" role="group" aria-label="Filtrar proyectos">
-			<button type="button" class="filter-btn active" data-f="all" aria-pressed="true">todos</button>
-			{tipos.map((t) => (
-				<button type="button" class="filter-btn" data-f={t} aria-pressed="false">
-					{tiposLabel[t as keyof typeof tiposLabel] ?? t}
-				</button>
-			))}
-		</div>
-
-		<ul class="proj-grid">
-			{lista.map((p, i) => (
-				<li class="proj-card reveal" data-f={p.tipo} style={`transition-delay:${(i % 3) * 80}ms`}>
-					<article>
-						<div class="proj-img-wrap">
-							<Image
-								class="proj-img"
-								src={getImg(p.imagen)}
-								alt={`Captura del sitio ${p.titulo}`}
-								widths={[400, 700]}
-								sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
-								loading="lazy"
-							/>
-							<div class="proj-img-ov" aria-hidden="true"></div>
-							<span class:list={['proj-badge', p.tipo === 'cliente' ? 'is-client' : 'is-demo']}>
-								{p.tipo === 'cliente' ? 'cliente real' : 'demo'}
-							</span>
-						</div>
-						<div class="proj-body">
-							<h3 class="proj-title">{p.titulo}</h3>
-							<p class="proj-desc">{p.descripcion}</p>
-							<ul class="proj-tags" aria-label="Tecnologías">
-								{p.tags.map((t) => <li class="proj-tag">{t}</li>)}
-							</ul>
-							<div class="proj-links">
-								<a href={p.enlace} class="plink plink-live" target="_blank" rel="noopener" aria-label={`Ver ${p.titulo} en vivo (se abre en otra pestaña)`}>
-									<Icon name="external" width="13" height="13" />
-									ver sitio
+		<ul class="cases">
+			{clientes.map((p, i) => (
+				<li class:list={['case reveal', { 'case-rev': i % 2 === 1 }]}>
+					<a href={p.enlace} class="browser" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+						<span class="browser-bar">
+							<span class="browser-dots"><i></i><i></i><i></i></span>
+							<span class="browser-url">{dominio(p.enlace)}</span>
+						</span>
+						<Image
+							class="browser-img"
+							src={getImg(p.imagen)}
+							alt=""
+							widths={[560, 840, 1120]}
+							sizes="(max-width: 900px) 100vw, 600px"
+							loading="lazy"
+						/>
+					</a>
+					<div class="case-body">
+						<p class="case-num">{String(i + 1).padStart(2, '0')} · Cliente</p>
+						<h3 class="case-title">{p.titulo}</h3>
+						<p class="case-desc">{p.descripcion}</p>
+						<ul class="tags" aria-label="Tecnologías">
+							{p.tags.map((t) => <li class="tag">{t}</li>)}
+						</ul>
+						<div class="case-links">
+							<a href={p.enlace} class="btn-sm" target="_blank" rel="noopener" aria-label={`Visitar ${p.titulo} (se abre en otra pestaña)`}>
+								Visitar sitio
+								<Icon name="external" width="14" height="14" />
+							</a>
+							{p.repo && (
+								<a href={p.repo} class="link-muted" target="_blank" rel="noopener" aria-label={`Código de ${p.titulo} en GitHub`}>
+									<Icon name="github" width="14" height="14" />
+									Código
 								</a>
-								{p.repo && (
-									<a href={p.repo} class="plink plink-repo" target="_blank" rel="noopener" aria-label={`Código de ${p.titulo} en GitHub (se abre en otra pestaña)`}>
-										<Icon name="github" width="13" height="13" />
-										código
-									</a>
-								)}
-							</div>
+							)}
 						</div>
-					</article>
+					</div>
 				</li>
 			))}
 		</ul>
+
+		{demos.length > 0 && (
+			<div class="demos">
+				<div class="demos-head reveal">
+					<h3 class="demos-title">Demos por rubro</h3>
+					<p class="sec-desc">Modelos listos para adaptar a tu negocio, con tus colores y tu contenido.</p>
+				</div>
+				<ul class="demo-grid">
+					{demos.map((p) => (
+						<li class="demo-card reveal">
+							<a href={p.enlace} target="_blank" rel="noopener" class="demo-link">
+								<span class="demo-img-wrap">
+									<Image
+										class="demo-img"
+										src={getImg(p.imagen)}
+										alt={`Captura de la demo ${p.titulo}`}
+										widths={[400, 700]}
+										sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+										loading="lazy"
+									/>
+								</span>
+								<span class="demo-body">
+									<span class="demo-title">{p.titulo}</span>
+									<span class="demo-desc">{p.descripcion}</span>
+									<span class="demo-cta">Ver demo <Icon name="arrow" width="13" height="13" /></span>
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		)}
 	</div>
 </section>
-
-<script>
-	const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-	const cards = document.querySelectorAll<HTMLElement>('.proj-card');
-	btns.forEach((btn) => {
-		btn.addEventListener('click', () => {
-			btns.forEach((b) => {
-				b.classList.toggle('active', b === btn);
-				b.setAttribute('aria-pressed', String(b === btn));
-			});
-			const f = btn.dataset.f;
-			cards.forEach((c) => {
-				const show = f === 'all' || c.dataset.f === f;
-				c.hidden = !show;
-				if (show) c.classList.add('visible');
-			});
-		});
-	});
-</script>

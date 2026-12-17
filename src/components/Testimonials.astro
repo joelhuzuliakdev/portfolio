@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { testimonios } from '../data/testimonios';
+---
+
+{testimonios.length > 0 && (
+	<section id="testimonios" class="testimonials" aria-labelledby="testi-title">
+		<div class="wrap">
+			<div class="sec-head reveal">
+				<p class="sec-eyebrow">Testimonios</p>
+				<h2 id="testi-title" class="sec-title">Lo que dicen mis clientes</h2>
+			</div>
+			<ul class="testi-grid">
+				{testimonios.map((t) => (
+					<li class="testi-card reveal">
+						<figure>
+							<Icon name="quote" class="testi-quote" width="28" height="28" />
+							<blockquote><p>{t.texto}</p></blockquote>
+							<figcaption>
+								<span class="testi-name">{t.nombre}</span>
+								<span class="testi-role">
+									{t.cargo}
+									{t.empresa && (t.enlace
+										? <> · <a href={t.enlace} target="_blank" rel="noopener">{t.empresa}</a></>
+										: <> · {t.empresa}</>)}
+								</span>
+							</figcaption>
+						</figure>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+)}

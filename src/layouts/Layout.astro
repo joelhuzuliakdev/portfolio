@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { proyectos } from '../data/proyectos';
+import { servicios } from '../data/servicios';
 
 interface Props {
 	title?: string;
@@ -62,6 +63,10 @@ const jsonLd = {
 			},
 			telephone: `+${site.whatsapp}`,
 			email: site.email,
+						makesOffer: servicios.map((s) => ({
+				'@type': 'Offer',
+				itemOffered: { '@type': 'Service', name: s.titulo, description: s.descripcion },
+			})),
 		},
 		{
 			'@type': 'WebSite',
@@ -125,7 +130,7 @@ const jsonLd = {
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
 		<!-- Fuentes -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700;800&display=swap" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"

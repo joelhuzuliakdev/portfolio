@@ -27,5 +27,11 @@ export const site = {
 		instagram: "https://www.instagram.com/joelwebdev/",
 	},
 
-	formspree: "https://formspree.io/f/xzdaapzz",
+		formspree: "https://formspree.io/f/xzdaapzz",
+
+	// Mensaje que aparece escrito cuando alguien toca un botón de WhatsApp
+	mensajeWhatsapp: "Hola Joel, vi tu portfolio y quiero consultarte por una página web.",
 };
+
+export const waLink = (texto = site.mensajeWhatsapp) =>
+	`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(texto)}`;
