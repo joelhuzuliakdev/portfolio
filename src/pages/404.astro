@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={`Página no encontrada | ${site.nombre}`} noindex>
+	<main id="main" class="notfound">
+		<p class="sec-eyebrow">error_404</p>
+		<h1 class="sec-title">Esta página no existe</h1>
+		<p class="sec-desc">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+		<a href="/" class="btn-p">Volver al inicio</a>
+	</main>
+</Layout>

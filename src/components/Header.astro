@@ -1,0 +1,53 @@
+---
+const links = [
+	{ href: '#inicio', label: 'inicio' },
+	{ href: '#sobre-mi', label: 'sobre_mi' },
+	{ href: '#proyectos', label: 'proyectos' },
+	{ href: '#contacto', label: 'contacto' },
+];
+---
+
+<div id="prog" aria-hidden="true"></div>
+
+<header class="site-header">
+	<div class="nav-inner">
+		<a href="#inicio" class="logo" aria-label="Joel Huzuliak, ir al inicio">Joel<span>Huzuliak</span></a>
+		<nav aria-label="Principal" class="nav-desktop">
+			{links.map((l) => <a href={l.href}>{l.label}</a>)}
+		</nav>
+		<div class="nav-right">
+			<a href="#contacto" class="btn-contact">Hablemos</a>
+			<button class="hamburger" id="ham" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+				<span></span><span></span><span></span>
+			</button>
+		</div>
+	</div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+	{links.map((l) => <a href={l.href}>{l.label}</a>)}
+</nav>
+
+<script>
+	const prog = document.getElementById('prog')!;
+	window.addEventListener(
+		'scroll',
+		() => {
+			const max = document.documentElement.scrollHeight - window.innerHeight;
+			prog.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+		},
+		{ passive: true }
+	);
+
+	const ham = document.getElementById('ham')!;
+	const mNav = document.getElementById('mobileNav')!;
+	const setOpen = (open: boolean) => {
+		ham.classList.toggle('open', open);
+		mNav.classList.toggle('open', open);
+		ham.setAttribute('aria-expanded', String(open));
+		ham.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+	};
+	ham.addEventListener('click', () => setOpen(!ham.classList.contains('open')));
+	mNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+	document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>

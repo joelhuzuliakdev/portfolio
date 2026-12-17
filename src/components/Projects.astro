@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { proyectos, tiposLabel } from '../data/proyectos';
+
+const imagenes = import.meta.glob<{ default: ImageMetadata }>('../assets/proyectos/*.{webp,png,jpg,jpeg,avif}', { eager: true });
+const getImg = (file: string) => {
+	const img = imagenes[`../assets/proyectos/${file}`];
+	if (!img) throw new Error(`No se encontró la imagen "${file}" en src/assets/proyectos/`);
+	return img.default;
+};
+
+// Clientes reales primero, después demos.
+const lista = [...proyectos].sort((a, b) => (a.tipo === b.tipo ? 0 : a.tipo === 'cliente' ? -1 : 1));
+const tipos = [...new Set(lista.map((p) => p.tipo))];
+---
+
+<section id="proyectos" class="projects" aria-labelledby="proj-title">
+	<div class="wrap">
+		<div class="proj-header reveal">
+			<div>
+				<p class="sec-eyebrow">proyectos</p>
+				<h2 id="proj-title" class="sec-title">Mis trabajos</h2>
+			</div>
+			<p class="sec-desc">Sitios en producción para clientes reales y demos por rubro listos para adaptar.</p>
+		</div>
+
+		<div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+			<button type="button" class="filter-btn active" data-f="all" aria-pressed="true">todos</button>
+			{tipos.map((t) => (
+				<button type="button" class="filter-btn" data-f={t} aria-pressed="false">
+					{tiposLabel[t as keyof typeof tiposLabel] ?? t}
+				</button>
+			))}
+		</div>
+
+		<ul class="proj-grid">
+			{lista.map((p, i) => (
+				<li class="proj-card reveal" data-f={p.tipo} style={`transition-delay:${(i % 3) * 80}ms`}>
+					<article>
+						<div class="proj-img-wrap">
+							<Image
+								class="proj-img"
+								src={getImg(p.imagen)}
+								alt={`Captura del sitio ${p.titulo}`}
+								widths={[400, 700]}
+								sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
+								loading="lazy"
+							/>
+							<div class="proj-img-ov" aria-hidden="true"></div>
+							<span class:list={['proj-badge', p.tipo === 'cliente' ? 'is-client' : 'is-demo']}>
+								{p.tipo === 'cliente' ? 'cliente real' : 'demo'}
+							</span>
+						</div>
+						<div class="proj-body">
+							<h3 class="proj-title">{p.titulo}</h3>
+							<p class="proj-desc">{p.descripcion}</p>
+							<ul class="proj-tags" aria-label="Tecnologías">
+								{p.tags.map((t) => <li class="proj-tag">{t}</li>)}
+							</ul>
+							<div class="proj-links">
+								<a href={p.enlace} class="plink plink-live" target="_blank" rel="noopener" aria-label={`Ver ${p.titulo} en vivo (se abre en otra pestaña)`}>
+									<Icon name="external" width="13" height="13" />
+									ver sitio
+								</a>
+								{p.repo && (
+									<a href={p.repo} class="plink plink-repo" target="_blank" rel="noopener" aria-label={`Código de ${p.titulo} en GitHub (se abre en otra pestaña)`}>
+										<Icon name="github" width="13" height="13" />
+										código
+									</a>
+								)}
+							</div>
+						</div>
+					</article>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<script>
+	const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+	const cards = document.querySelectorAll<HTMLElement>('.proj-card');
+	btns.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			btns.forEach((b) => {
+				b.classList.toggle('active', b === btn);
+				b.setAttribute('aria-pressed', String(b === btn));
+			});
+			const f = btn.dataset.f;
+			cards.forEach((c) => {
+				const show = f === 'all' || c.dataset.f === f;
+				c.hidden = !show;
+				if (show) c.classList.add('visible');
+			});
+		});
+	});
+</script>

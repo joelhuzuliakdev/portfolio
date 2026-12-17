@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const items = [
+	{ icon: 'email', lbl: 'email', val: site.email, href: `mailto:${site.email}`, ext: false },
+	{ icon: 'whatsapp', lbl: 'whatsapp', val: 'Escribime por WhatsApp', href: `https://wa.me/${site.whatsapp}`, ext: true },
+	{ icon: 'linkedin', lbl: 'linkedin', val: strip(site.redes.linkedin), href: site.redes.linkedin, ext: true },
+	{ icon: 'github', lbl: 'github', val: strip(site.redes.github), href: site.redes.github, ext: true },
+	{ icon: 'instagram', lbl: 'instagram', val: strip(site.redes.instagram), href: site.redes.instagram, ext: true },
+] as const;
+---
+
+<section id="contacto" class="contact" aria-labelledby="contact-title">
+	<div class="wrap">
+		<div class="reveal">
+			<p class="sec-eyebrow">contacto</p>
+			<h2 id="contact-title" class="sec-title">Trabajemos juntos</h2>
+			<p class="sec-desc">¿Necesitás una web para tu negocio o buscás un dev frontend para tu equipo? Escribime.</p>
+		</div>
+		<div class="contact-grid">
+			<div class="contact-info reveal">
+				<p>Estoy disponible para proyectos freelance, colaboraciones y oportunidades laborales. Respondo en menos de 24 h.</p>
+				<ul class="contact-items">
+					{items.map((it) => (
+						<li>
+							<a href={it.href} class="contact-item" {...(it.ext ? { target: '_blank', rel: 'noopener' } : {})}>
+								<span class="ci-icon"><Icon name={it.icon} width="16" height="16" /></span>
+								<span><span class="ci-lbl">{it.lbl}</span><span class="ci-val">{it.val}</span></span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class="reveal">
+				<form id="cform" action={site.formspree} method="POST" class="cform">
+					<div class="form-row">
+						<div class="form-group">
+							<label for="fn">nombre</label>
+							<input type="text" id="fn" name="nombre" placeholder="Tu nombre" autocomplete="name" required />
+						</div>
+						<div class="form-group">
+							<label for="fe">email</label>
+							<input type="email" id="fe" name="email" placeholder="tu@email.com" autocomplete="email" required />
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="fa">asunto</label>
+						<input type="text" id="fa" name="asunto" placeholder="¿De qué trata?" required />
+					</div>
+					<div class="form-group">
+						<label for="fm">mensaje</label>
+						<textarea id="fm" name="mensaje" placeholder="Contame sobre tu proyecto..." required></textarea>
+					</div>
+					<!-- Anti-spam de Formspree: los bots completan este campo oculto -->
+					<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+					<button type="submit" class="btn-send">
+						<span class="btn-label">Enviar mensaje</span>
+						<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+					</button>
+					<p class="form-error" id="formErr" role="alert"></p>
+				</form>
+				<div class="form-ok" id="formOk" role="status" tabindex="-1">
+					<div class="form-ok-icon" aria-hidden="true">✅</div>
+					<h3>Mensaje enviado</h3>
+					<p>Gracias, te respondo en menos de 24 h.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const cform = document.getElementById('cform') as HTMLFormElement;
+	const formOk = document.getElementById('formOk')!;
+	const formErr = document.getElementById('formErr')!;
+	const btn = cform.querySelector<HTMLButtonElement>('.btn-send')!;
+	const label = btn.querySelector('.btn-label')!;
+
+	cform.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		label.textContent = 'Enviando...';
+		btn.disabled = true;
+		formErr.textContent = '';
+		try {
+			const res = await fetch(cform.action, {
+				method: 'POST',
+				body: new FormData(cform),
+				headers: { Accept: 'application/json' },
+			});
+			if (!res.ok) throw new Error();
+			cform.hidden = true;
+			formOk.classList.add('show');
+			formOk.focus();
+		} catch {
+			formErr.textContent = 'No se pudo enviar. Probá de nuevo o escribime por email.';
+			label.textContent = 'Enviar mensaje';
+			btn.disabled = false;
+		}
+	});
+</script>

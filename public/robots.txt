@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joelhuzuliak.dev/sitemap-index.xml
