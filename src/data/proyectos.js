@@ -8,6 +8,15 @@
 // a partir de los valores que uses acá, no hace falta tocar el HTML.
 
 export const proyectos = [
+	{
+        titulo: "Arq. Alfonsina Garda",
+        descripcion: "Diseño y desarrollo del sitio web profesional de una arquitecta en Córdoba: portfolio de proyectos con galería y planos, identidad visual propia, formulario de contacto, integración con WhatsApp y SEO técnico y local.",
+        imagen: "/proyectos/arquitectura.webp",
+        tags: ["Astro", "TailwindCSS", "TypeScript", "Supabase", "Vercel", "Responsive Design"],
+        filtro: "astro",
+        enlace: "https://www.alfonsinagardaarq.com/",
+        repo: "https://github.com/joelhuzuliakdev/AlfonGarda.git"
+    },
     {
         titulo: "EaVision Ladero",
         descripcion: "Desarrollo de un sitio web profesional para la comercialización de drones agrícolas y la presentación de soluciones de agricultura de precisión.",
